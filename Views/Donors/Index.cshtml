@@ -1,0 +1,41 @@
+@model IEnumerable<DonationWebPortalFresh.Models.Donor>
+
+@{
+    ViewData["Title"] = "Donors List";
+}
+<h1 class="text-center text-success mt-4">🌟 Our Generous Donors</h1>
+
+<div class="text-end mb-3">
+    <a class="btn btn-success" asp-action="Create">➕ Add New Donor</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">
+        No donors found. Add your first donor!
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-striped text-center shadow">
+        <thead class="table-success">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Amount Donated</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var donor in Model)
+        {
+            <tr>
+                <td>@donor.Id</td>
+                <td>@donor.Name</td>
+                <td>@donor.Email</td>
+                <td>₹@donor.Amount</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
